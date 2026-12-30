@@ -1,0 +1,65 @@
+{
+  "name": "vLLM",
+  "port": 8000,
+  "headers": { "server": "uvicorn" },
+  "made": {
+    "team": "words",
+    "permission": "hex 32",
+    "size": ["7b", "8b", "14b"]
+  },
+  "pages": [
+    { "page": "Health", "path": "/health", "text": "" },
+    { "page": "Health", "path": "/ping", "text": "" },
+    { "page": "Version", "path": "/version", "json": { "version": "0.36.0" } },
+    { "page": "Load", "path": "/load", "json": { "server_load": 0 } },
+    {
+      "page": "Model list",
+      "path": "/v1/models",
+      "json": {
+        "object": "list",
+        "data": [
+          {
+            "id": "{{team}}-{{size}}",
+            "object": "model",
+            "created": "{{seconds}}",
+            "owned_by": "vllm",
+            "root": "/models/{{team}}-{{size}}",
+            "parent": null,
+            "max_model_len": 16384,
+            "permission": [
+              {
+                "id": "modelperm-{{permission}}",
+                "object": "model_permission",
+                "created": "{{seconds}}",
+                "allow_create_engine": false,
+                "allow_sampling": true,
+                "allow_logprobs": true,
+                "allow_search_indices": false,
+                "allow_view": true,
+                "allow_fine_tuning": false,
+                "organization": "*",
+                "group": null,
+                "is_blocking": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": "Model use",
+      "method": "POST",
+      "path": ["/v1/*", "/invocations", "/pooling", "/score", "/rerank"],
+      "status": 503,
+      "json": {
+        "error": {
+          "message": "The server is overloaded, please try again later.",
+          "type": "ServiceUnavailableError",
+          "param": null,
+          "code": 503
+        }
+      }
+    }
+  ],
+  "otherwise": { "status": 404, "json": { "detail": "Not Found" } }
+}

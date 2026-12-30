@@ -1,0 +1,97 @@
+{
+  "name": "Langflow",
+  "port": 7860,
+  "headers": { "server": "uvicorn" },
+  "made": {
+    "team": "words",
+    "flow1": "uuid",
+    "flow2": "uuid",
+    "folder": "uuid",
+    "user": "uuid",
+    "date1": "date 60",
+    "date2": "date 200"
+  },
+  "pages": [
+    {
+      "page": "Start page",
+      "path": ["/", "/login", "/flows", "/flow/*"],
+      "form": {
+        "title": "Langflow",
+        "to": "/api/v1/login",
+        "error": "Incorrect username or password"
+      }
+    },
+    { "page": "Health", "path": "/health", "json": { "status": "ok" } },
+    {
+      "page": "Health",
+      "path": "/health_check",
+      "json": { "status": "ok", "chat": "ok", "db": "ok" }
+    },
+    {
+      "page": "Version",
+      "path": "/api/v1/version",
+      "json": { "version": "1.14.1", "main_version": "1.14.1", "package": "Langflow" }
+    },
+    {
+      "page": "Flow list",
+      "path": ["/api/v1/flows", "/api/v1/flows/"],
+      "json": [
+        {
+          "name": "{{team}} support",
+          "description": "Answers customers from the handbook.",
+          "id": "{{flow1}}",
+          "folder_id": "{{folder}}",
+          "user_id": "{{user}}",
+          "is_component": false,
+          "endpoint_name": "{{team}}-support",
+          "updated_at": "{{date1}}",
+          "data": { "nodes": [], "edges": [] }
+        },
+        {
+          "name": "{{team}} invoices",
+          "description": "Reads invoices and sums them up.",
+          "id": "{{flow2}}",
+          "folder_id": "{{folder}}",
+          "user_id": "{{user}}",
+          "is_component": false,
+          "endpoint_name": null,
+          "updated_at": "{{date2}}",
+          "data": { "nodes": [], "edges": [] }
+        }
+      ]
+    },
+    {
+      "page": "Sign-in try",
+      "method": "POST",
+      "path": "/api/v1/login",
+      "status": 401,
+      "json": { "detail": "Incorrect username or password" }
+    },
+    {
+      "page": "Code check",
+      "method": "POST",
+      "path": "/api/v1/validate/*",
+      "status": 403,
+      "json": { "detail": "Not authenticated" }
+    },
+    {
+      "page": "Flow use",
+      "method": "POST",
+      "path": [
+        "/api/v1/run/*",
+        "/api/v1/webhook/*",
+        "/api/v1/build/*",
+        "/api/v1/build_public_tmp/*"
+      ],
+      "status": 403,
+      "json": { "detail": "Not authenticated" }
+    },
+    {
+      "page": "Another list",
+      "path": "/api/*",
+      "status": 403,
+      "json": { "detail": "Not authenticated" }
+    }
+  ],
+  "otherwise": { "status": 404, "json": { "detail": "Not Found" } }
+}

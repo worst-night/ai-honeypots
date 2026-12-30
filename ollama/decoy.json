@@ -1,0 +1,129 @@
+{
+  "name": "Ollama",
+  "port": 11434,
+  "made": {
+    "team": "words",
+    "digest1": "hex 64",
+    "digest2": "hex 64",
+    "digest3": "hex 64",
+    "size": "number 4600000000 5200000000",
+    "date1": "date 60",
+    "date2": "date 200",
+    "date3": "date 200",
+    "public": ["llama3.2:3b", "llama3.2:latest"]
+  },
+  "pages": [
+    { "page": "Start page", "path": "/", "text": "Ollama is running" },
+    { "page": "Version", "path": "/api/version", "json": { "version": "0.40.26" } },
+    {
+      "page": "Model list",
+      "path": "/api/tags",
+      "json": {
+        "models": [
+          {
+            "name": "{{team}}-assistant:latest",
+            "model": "{{team}}-assistant:latest",
+            "modified_at": "{{date1}}",
+            "size": "{{size}}",
+            "digest": "{{digest1}}",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "llama",
+              "families": ["llama"],
+              "parameter_size": "8.0B",
+              "quantization_level": "Q4_K_M"
+            }
+          },
+          {
+            "name": "{{public}}",
+            "model": "{{public}}",
+            "modified_at": "{{date2}}",
+            "size": 2019393189,
+            "digest": "{{digest2}}",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "llama",
+              "families": ["llama"],
+              "parameter_size": "3.2B",
+              "quantization_level": "Q4_K_M"
+            }
+          },
+          {
+            "name": "nomic-embed-text:latest",
+            "model": "nomic-embed-text:latest",
+            "modified_at": "{{date3}}",
+            "size": 274302450,
+            "digest": "{{digest3}}",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "nomic-bert",
+              "families": ["nomic-bert"],
+              "parameter_size": "137M",
+              "quantization_level": "F16"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "page": "Model list",
+      "path": "/v1/models",
+      "json": {
+        "object": "list",
+        "data": [
+          {
+            "id": "{{team}}-assistant:latest",
+            "object": "model",
+            "created": "{{seconds}}",
+            "owned_by": "library"
+          },
+          {
+            "id": "{{public}}",
+            "object": "model",
+            "created": "{{seconds}}",
+            "owned_by": "library"
+          },
+          {
+            "id": "nomic-embed-text:latest",
+            "object": "model",
+            "created": "{{seconds}}",
+            "owned_by": "library"
+          }
+        ]
+      }
+    },
+    { "page": "Running models", "path": "/api/ps", "json": { "models": [] } },
+    {
+      "page": "Model details",
+      "method": "POST",
+      "path": "/api/show",
+      "status": 404,
+      "json": { "error": "model not found" }
+    },
+    {
+      "page": "Model use",
+      "method": "POST",
+      "path": ["/api/generate", "/api/chat", "/api/embed", "/api/embeddings", "/v1/*"],
+      "status": 503,
+      "json": { "error": "server busy, please try again.  maximum pending requests exceeded" }
+    },
+    {
+      "page": "Model change",
+      "method": "POST",
+      "path": ["/api/pull", "/api/push", "/api/create", "/api/copy"],
+      "status": 403,
+      "json": { "error": "forbidden" }
+    },
+    {
+      "page": "Model change",
+      "method": "DELETE",
+      "path": "/api/delete",
+      "status": 403,
+      "json": { "error": "forbidden" }
+    }
+  ],
+  "otherwise": { "status": 404, "text": "404 page not found" }
+}

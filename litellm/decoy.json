@@ -1,0 +1,111 @@
+{
+  "name": "LiteLLM",
+  "port": 4000,
+  "headers": {
+    "server": "uvicorn"
+  },
+  "made": {
+    "team": "words",
+    "hosted": ["gpt-4o", "gpt-4.1", "gpt-4o-mini"]
+  },
+  "pages": [
+    {
+      "page": "Sign-in page",
+      "path": ["/", "/ui", "/ui/*", "/login", "/sso/key/generate", "/fallback/login"],
+      "form": {
+        "title": "LiteLLM",
+        "to": "/v2/login",
+        "error": "Invalid credentials"
+      }
+    },
+    {
+      "page": "Sign-in try",
+      "method": "POST",
+      "path": ["/login", "/v2/login"],
+      "status": 401,
+      "json": {
+        "error": {
+          "message": "Invalid credentials used to access UI.",
+          "type": "auth_error",
+          "param": "invalid_credentials",
+          "code": "401"
+        }
+      }
+    },
+    {
+      "page": "Health",
+      "path": ["/health/liveliness", "/health/liveness"],
+      "json": "I'm alive!"
+    },
+    {
+      "page": "Health",
+      "path": "/health/readiness",
+      "json": {
+        "status": "healthy",
+        "db": "connected",
+        "litellm_version": "1.115.1"
+      }
+    },
+    {
+      "page": "Model list",
+      "path": ["/v1/models", "/models"],
+      "json": {
+        "data": [
+          {
+            "id": "{{hosted}}",
+            "object": "model",
+            "created": 1677610602,
+            "owned_by": "openai"
+          },
+          {
+            "id": "{{team}}-chat",
+            "object": "model",
+            "created": 1677610602,
+            "owned_by": "openai"
+          },
+          {
+            "id": "text-embedding-3-small",
+            "object": "model",
+            "created": 1677610602,
+            "owned_by": "openai"
+          }
+        ],
+        "object": "list"
+      }
+    },
+    {
+      "page": "Model use",
+      "method": "POST",
+      "path": ["/v1/*", "/chat/completions", "/completions", "/embeddings"],
+      "status": 401,
+      "json": {
+        "error": {
+          "message": "Authentication Error, No api key passed in.",
+          "type": "auth_error",
+          "param": "None",
+          "code": "401"
+        }
+      }
+    },
+    {
+      "page": "Key management",
+      "method": "ANY",
+      "path": ["/key/*", "/user/*", "/team/*"],
+      "status": 401,
+      "json": {
+        "error": {
+          "message": "Authentication Error, No api key passed in.",
+          "type": "auth_error",
+          "param": "None",
+          "code": "401"
+        }
+      }
+    }
+  ],
+  "otherwise": {
+    "status": 404,
+    "json": {
+      "detail": "Not Found"
+    }
+  }
+}

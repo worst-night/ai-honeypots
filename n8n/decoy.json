@@ -1,0 +1,75 @@
+{
+  "name": "n8n",
+  "port": 5678,
+  "made": {
+    "instance": "hex 64"
+  },
+  "pages": [
+    {
+      "page": "Sign-in page",
+      "path": ["/", "/signin", "/home/*", "/workflow/*"],
+      "form": {
+        "title": "n8n",
+        "to": "/rest/login",
+        "error": "Wrong username or password. Do you have caps lock on?"
+      }
+    },
+    {
+      "page": "Health",
+      "path": ["/healthz", "/healthz/readiness"],
+      "json": {
+        "status": "ok"
+      }
+    },
+    {
+      "page": "Settings",
+      "path": "/rest/settings",
+      "json": {
+        "data": {
+          "settingsMode": "public",
+          "instanceId": "{{instance}}",
+          "versionCli": "3.7.6",
+          "userManagement": {
+            "authenticationMethod": "email",
+            "showSetupOnFirstLoad": false
+          }
+        }
+      }
+    },
+    {
+      "page": "Sign-in try",
+      "method": "POST",
+      "path": "/rest/login",
+      "status": 401,
+      "json": {
+        "code": 401,
+        "message": "Wrong username or password. Do you have caps lock on?"
+      }
+    },
+    {
+      "page": "Workflow address",
+      "method": "ANY",
+      "path": ["/webhook/*", "/webhook-test/*"],
+      "json": {
+        "message": "Workflow was started"
+      }
+    },
+    {
+      "page": "Workflow list or change",
+      "path": ["/rest/*", "/api/v1/*"],
+      "status": 401,
+      "json": {
+        "status": "error",
+        "message": "Unauthorized"
+      },
+      "method": "ANY"
+    }
+  ],
+  "otherwise": {
+    "status": 404,
+    "json": {
+      "code": 404,
+      "message": "Not found"
+    }
+  }
+}

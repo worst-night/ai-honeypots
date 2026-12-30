@@ -1,0 +1,26 @@
+name: ai-honeypots-litellm
+services:
+  decoy:
+    image: node:24-alpine
+    command: ["node", "/decoy/server/serve.ts", "/decoy", "/home/node"]
+    environment:
+      ALERT: ${ALERT:-}
+      # Inside the container only. Who can reach the decoy is decided by the line under `ports`.
+      HOST: 0.0.0.0
+    ports:
+      # Only this computer reaches the decoy until you set LISTEN to another of its addresses.
+      - "${LISTEN:-127.0.0.1}:${PORT:-4000}:4000"
+    volumes:
+      - ./decoy.json:/decoy/decoy.json:ro
+      - ../server:/decoy/server:ro
+      # The log, the alert address and the made-up names. The user `node` may write here and nowhere else.
+      - kept:/home/node
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64
+    restart: unless-stopped
+volumes:
+  kept:

@@ -1,0 +1,97 @@
+{
+  "name": "Open WebUI",
+  "port": 8080,
+  "headers": {
+    "server": "uvicorn"
+  },
+  "made": {
+    "deployment": "uuid"
+  },
+  "pages": [
+    {
+      "page": "Sign-in page",
+      "path": ["/", "/auth"],
+      "form": {
+        "title": "Open WebUI",
+        "to": "/api/v1/auths/signin",
+        "error": "The email or password provided is incorrect. Please check for typos and try logging in again."
+      }
+    },
+    {
+      "page": "Sign-in try",
+      "method": "POST",
+      "path": "/api/v1/auths/signin",
+      "status": 400,
+      "json": {
+        "detail": "The email or password provided is incorrect. Please check for typos and try logging in again."
+      }
+    },
+    {
+      "page": "Sign-up try",
+      "method": "POST",
+      "path": "/api/v1/auths/signup",
+      "status": 403,
+      "json": {
+        "detail": "You do not have permission to access this resource. Please contact your administrator for assistance."
+      }
+    },
+    {
+      "page": "Health",
+      "path": "/health",
+      "json": {
+        "status": true
+      }
+    },
+    {
+      "page": "Version",
+      "path": "/api/version",
+      "json": {
+        "version": "0.14.3",
+        "deployment_id": "{{deployment}}"
+      }
+    },
+    {
+      "page": "Settings",
+      "path": "/api/config",
+      "json": {
+        "status": true,
+        "name": "Open WebUI",
+        "version": "0.14.3",
+        "default_locale": "",
+        "oauth": {
+          "providers": {}
+        },
+        "features": {
+          "auth": true,
+          "auth_trusted_header": false,
+          "enable_signup": false,
+          "enable_login_form": true,
+          "enable_websocket": true
+        }
+      }
+    },
+    {
+      "page": "Model list",
+      "path": ["/api/models", "/api/v1/models", "/api/v1/models/*"],
+      "status": 401,
+      "json": {
+        "detail": "Not authenticated"
+      }
+    },
+    {
+      "page": "Model use",
+      "method": "ANY",
+      "path": ["/api/chat/completions", "/ollama/*", "/openai/*"],
+      "status": 401,
+      "json": {
+        "detail": "Not authenticated"
+      }
+    }
+  ],
+  "otherwise": {
+    "status": 404,
+    "json": {
+      "detail": "Not Found"
+    }
+  }
+}

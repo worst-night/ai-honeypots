@@ -1,0 +1,69 @@
+{
+  "name": "OpenClaw",
+  "port": 18789,
+  "made": {
+    "build": "hex 40",
+    "uptime": "number 90000000 900000000"
+  },
+  "pages": [
+    {
+      "page": "Start page",
+      "path": "/",
+      "text": "OpenClaw Gateway 2026.12.22"
+    },
+    {
+      "page": "Health",
+      "path": ["/health", "/healthz"],
+      "json": {
+        "ok": true,
+        "status": "live"
+      }
+    },
+    {
+      "page": "Health",
+      "path": ["/ready", "/readyz"],
+      "json": {
+        "ready": true
+      }
+    },
+    {
+      "page": "Version",
+      "path": "/startupz",
+      "json": {
+        "ok": true,
+        "status": "started",
+        "version": "2026.12.22",
+        "buildId": "{{build}}",
+        "uptimeMs": "{{uptime}}"
+      }
+    },
+    {
+      "page": "Agent use",
+      "method": "ANY",
+      "path": ["/v1/*", "/tools/*", "/hooks/*"],
+      "status": 401,
+      "json": {
+        "error": {
+          "message": "Unauthorized",
+          "type": "unauthorized"
+        }
+      }
+    }
+  ],
+  "otherwise": {
+    "status": 404,
+    "text": "Not Found"
+  },
+  "socket": {
+    "page": "Gateway greeting",
+    "greeting": {
+      "type": "event",
+      "event": "connect.challenge",
+      "payload": {
+        "nonce": "{{nonce}}",
+        "ts": "{{milliseconds}}"
+      }
+    },
+    "close": "unauthorized: gateway token missing"
+  }
+}

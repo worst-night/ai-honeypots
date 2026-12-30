@@ -1,0 +1,10 @@
+{
+  "name": "ai-honeypots",
+  "private": true,
+  "description": "Decoys of well-known AI tools that tell you when somebody touches them",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  }
+}
