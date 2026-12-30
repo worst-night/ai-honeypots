@@ -12,10 +12,10 @@ Needs Docker with Compose, [28.3.3 or newer](../README.md#who-can-reach-a-decoy)
 git clone https://github.com/worst-night/ai-honeypots
 cd ai-honeypots/n8n
 ALERT=https://alerts.example.com docker compose up -d
-docker compose logs
+docker compose logs -f
 ```
 
-`ALERT` is a web address of yours that takes a `POST` with JSON. The log shows whether a first message reached it. Without `ALERT` touches show in the log only.
+`ALERT` is a web address of yours that takes a `POST` with JSON. The last command follows the log, which soon says whether a first message reached it. Press Ctrl+C to stop following; the decoy keeps running. Without `ALERT` touches show in the log only.
 In PowerShell, set the address first: `$env:ALERT="https://alerts.example.com"`, then `docker compose up -d`.
 
 It waits at `127.0.0.1:5678`, n8n's usual port. If that port is taken, put `PORT=` and another number before `docker compose up -d`.
